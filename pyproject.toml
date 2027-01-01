@@ -23,3 +23,6 @@ roundtable-web = "web.app:main"
 [tool.setuptools]
 py-modules = ["roundtable"]
 packages = ["web"]
+
+[tool.setuptools.package-data]
+web = ["static/*"]

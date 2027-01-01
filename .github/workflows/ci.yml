@@ -18,9 +18,23 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
+      - name: Check source installation
+        run: |
+          python -m pip install -r requirements.txt
+          python -c "import web.app, markdown"
       - name: Install package and test dependency
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e . pytest
+          python -m pip install . pytest
+      - name: Check installed Web UI outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          roundtable-web --help
+          python -I - <<'PYTHON'
+          from pathlib import Path
+          from web import app
+          page = Path(app.__file__).parent / 'static' / 'index.html'
+          assert '<title>Roundtable' in page.read_text(encoding='utf-8')
+          PYTHON
       - name: Run tests
         run: pytest -q
