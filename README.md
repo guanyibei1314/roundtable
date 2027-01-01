@@ -2,7 +2,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-green.svg)](https://github.com/zhangshujuan1314/roundtable/releases)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-green.svg)](https://github.com/guanyibei1314/roundtable/releases)
 
 对**没有标准答案**的决策问题(架构选型、技术路线、职业/产品决策),并行调用多个**异构厂商**的 LLM 做独立盲审,然后结构化呈现「共识/分歧/独有考量/未定变量」,最后由对抗性审查攻击多数意见。
 
@@ -14,13 +14,13 @@
 
 ### 1. 下载安装包
 
-[下载 Roundtable-v1.0.0-Windows.zip](https://github.com/zhangshujuan1314/roundtable/releases/download/v1.0.0/Roundtable-v1.0.0-Windows.zip)
+[下载 Roundtable-v1.0.0-Windows.zip](https://github.com/guanyibei1314/roundtable/releases/download/v1.0.0/Roundtable-v1.0.0-Windows.zip)
 
-> 发布安装包统一存放在 [GitHub Releases](https://github.com/zhangshujuan1314/roundtable/releases)，不再提交到源码树。
+> v1.0.0 是早期源码压缩包。需要最新 Web 界面时，请使用下方的 pip 安装或源码运行步骤。新版本见 [GitHub Releases](https://github.com/guanyibei1314/roundtable/releases)。
 
 ### 2. 解压并配置
 
-解压后编辑 `.env` 文件,填入至少 2 家厂商的 API Key:
+解压后编辑 `.env`，若文件不存在则先从 `.env.example` 复制一份。填入至少 2 家厂商的 API Key。
 
 ```env
 DEEPSEEK_API_KEY=sk-xxx
@@ -47,14 +47,14 @@ ZHIPU_API_KEY=xxx
 ### pip 安装
 
 ```bash
-pip install git+https://github.com/zhangshujuan1314/roundtable.git
+pip install git+https://github.com/guanyibei1314/roundtable.git
 roundtable-web  # 启动 Web UI
 ```
 
 ### 源码运行
 
 ```bash
-git clone https://github.com/zhangshujuan1314/roundtable.git
+git clone https://github.com/guanyibei1314/roundtable.git
 cd roundtable
 pip install -r requirements.txt
 python -m web.app
